@@ -1,5 +1,3 @@
-# LevadS: mediator on steroi... topics.
-
 LevadS (pronounced "_levadas_") is a lightweight, topic-aware mediator for .NET that supports:
 
 - Three communication modes:
