@@ -13,7 +13,7 @@ LevadS (pronounced "_levadas_") is a lightweight, topic-aware mediator for .NET 
 - Easy integration
 - .NET 8+
 
-## Installation and setup
+# Installation and setup
 
 - Target framework: .NET 8+
 - Package: install via NuGet:
@@ -78,9 +78,9 @@ app.Run();
 
 
 
-## Core concepts
+# Core concepts
 
-### Communication modes
+## Communication modes
 
 - Message: fire-and-forget
   - Send: `IDispatcher.SendAsync<TMessage>(message, topic?, headers?)` — delivered to the first matching handler
@@ -90,7 +90,7 @@ app.Run();
 - Request/stream
   - `IDispatcher.StreamAsync<TResponse>(request, topic?, headers?)` — handled by a single matching handler and returns an `IAsyncEnumerable<TResponse>`
 
-### Context and headers
+## Context and headers
 
 All pipelines operate on a context implementing `IContext` and its specializations:
 
@@ -108,7 +108,7 @@ Every context exposes:
 
 Headers are immutable from the consumer’s perspective but can be replaced in filters by passing a new dictionary to `next(...)`.
 
-## Topics and pattern matching
+# Topics and pattern matching
 
 Topics are colon-separated by default, for example: `orders:created`, `foo:42`, `a:b:c`.
 
@@ -136,7 +136,7 @@ Captured values are available from `IContext.CapturedValues` and can be injected
 > - When you don't need topics, don't use them! Every message will be handled anyway.
 > - If no available handler matches topic and message types, an `InvalidOperationException` is thrown.
 
-## Handlers: message, request, stream
+# Handlers: message, request, stream
 
 Handlers are the units that process your messages/requests. There are three kinds, each with a dedicated interface and context:
 
@@ -181,7 +181,7 @@ Error modes
 - No matching handler results in `InvalidOperationException` (see “Error handling and edge cases”).
 - For requests, exception handlers that return `true` must provide a fallback response.
 
-## Filters: dispatch vs handling
+# Filters: dispatch vs handling
 
 LevadS handles message in two stages made of two distinct pipelines:
 
@@ -197,7 +197,7 @@ Registration
 - Scoped filters: attach to a handler via `.WithFilter(...)` on handler builders
 
 
-## Exception handlers (handling-stage)
+# Exception handlers (handling-stage)
 
 Exception handlers are specialized handling filters that catch unhandled exceptions of a given type and optionally provide a fallback.
 
@@ -211,7 +211,7 @@ Exception handlers are specialized handling filters that catch unhandled excepti
 These can be registered as global filters or attached scoped to a handler via `.WithExceptionHandler(...)`.
 
 
-## Implementing services: delegate-based and class-based
+# Implementing services: delegate-based and class-based
 
 You can implement handlers and filters as lambdas (delegates) or as classes implementing the appropriate interfaces.
 
@@ -250,9 +250,9 @@ class Numbers : IStreamHandler<MyStreamReq,int>
 The same pattern applies to dispatch/handling filters.
 
 
-## Registering services
+# Registering services
 
-### Manual registration (Program.cs via builder)
+## Manual registration (Program.cs via builder)
 
 - Handlers:
 ```csharp
@@ -284,7 +284,7 @@ levad.AddMessageHandler<string>((string s) => Console.WriteLine(s))
 
 All `Add*` methods accept an optional `topicPattern` overload; default is `"*"`.
 
-### Automatic registration (attributes + scanning)
+## Automatic registration (attributes + scanning)
 
 Add attributes to your classes and call `RegisterServicesFromAssemblyContaining<T>()`.
 
@@ -324,7 +324,7 @@ Notes
 - Filter/exception scoping uses handler keys under the hood; global registrations use the special key `"global"`.
 
 
-## Runtime registration and disposal
+# Runtime registration and disposal
 
 You can add and remove handlers/filters at runtime via injectable registers.
 
@@ -359,7 +359,7 @@ app.MapGet("/subscribe", async (HttpContext http, IHandlersRegister register) =>
 - Builder `Build()` returns `IAsyncDisposable`; disposing unregisters the services and disposes any created singletons/scoped instances tied to the registration.
 
 
-## Parameter and constructor binding
+# Parameter and constructor binding
 
 LevadS can inject values into delegates and constructors:
 
@@ -391,7 +391,7 @@ class Handler([FromTopic("id")] int id, ILogger<Handler> log) : IMessageHandler<
 ```
 
 
-## Using the dispatcher
+# Using the dispatcher
 
 ```csharp
 // Send to first matching handler
@@ -445,7 +445,7 @@ levad.AddRequestHandler<MyReq, MyResp>((MyReq r) => new MyResp())
 
 > Implementing `IRequest<TResponse>` on request message types simplifies dispatcher calls, but is completely optional for LevadS to work.
 
-## Matching and variance
+# Matching and variance
 
 Handler and filter selection supports variance for message/request/response types:
 - Message handlers may match when registered against interfaces or base classes of the message
@@ -454,7 +454,7 @@ Handler and filter selection supports variance for message/request/response type
 The service resolver envelopes filters/handlers so that implementations written for base/interface types can participate in pipelines handling derived/concrete types.
 
 
-## Error handling and edge cases
+# Error handling and edge cases
 
 - No matching handler
   - `RequestAsync`/`StreamAsync` throw `InvalidOperationException("No handler found for ...")`
@@ -466,7 +466,7 @@ The service resolver envelopes filters/handlers so that implementations written 
   - Invalid patterns throw `ArgumentException`; captures require unique names and supported types
 
 
-## Minimal end-to-end example
+# Minimal end-to-end example
 
 ```csharp
 builder.Services.AddLevadS(b => b
@@ -479,7 +479,7 @@ app.MapGet("/send/{id}/{msg}", (IDispatcher d, string id, string msg)
 ```
 
 
-## Reference index
+# Reference index
 
 - Public dispatcher: `LevadS.IDispatcher`
 - Builder: `LevadS.Interfaces.ILevadSBuilder`
@@ -491,7 +491,7 @@ app.MapGet("/send/{id}/{msg}", (IDispatcher d, string id, string msg)
 - Attributes: `LevadSRegistration`, `LevadSGenericRegistration`, `LevadSFilterFor`, `LevadSExceptionHandlerFor`, `FromTopic`, `FromMessage`, `FromRequest`
 
 
-## Verified status
+# Verified status
 
 - Build and tests: PASS (local `dotnet test` succeeded)
 - Lint/type-check: PASS (C# compile succeeded with warnings only)
