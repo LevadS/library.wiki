@@ -42,9 +42,9 @@ LevadS (pronounced "_levadas_") is a lightweight, topic-aware mediator for .NET 
 
     ```xml
     <ItemGroup>
-    <PackageReference Include="LevadS" Version="0.4.0-beta" />
+    <PackageReference Include="LevadS" Version="0.5.0-beta" />
     <!-- Optional contracts-only package -->
-    <PackageReference Include="LevadS.Abstractions" Version="0.4.0-beta" />
+    <PackageReference Include="LevadS.Abstractions" Version="0.5.0-beta" />
     </ItemGroup>
     ```
 
